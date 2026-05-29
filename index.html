@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University of Impact | Unipact 1.0</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- SCREEN 1: LOGIN -->
+    <div id="loginSection" class="auth-wrapper">
+        <div class="login-container shadow-lg">
+            <div class="login-header">
+                <svg width="80" height="80" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15 25C15 13.9543 23.9543 5 35 5H65C76.0457 5 85 13.9543 85 25V60C85 82.0914 67.0914 100 45 100C22.9086 100 5 82.0914 5 60V25Z" fill="#054C56"/>
+                    <path d="M30 30V55C30 66.0457 38.9543 75 50 75C61.0457 75 70 66.0457 70 55V30H60V55C60 60.5228 55.5228 65 50 65C44.4772 65 40 60.5228 40 55V30H30Z" fill="#10B4CD"/>
+                    <rect x="75" y="15" width="10" height="10" rx="5" fill="#10B4CD"/>
+                </svg>
+                <h1>Login</h1>
+                <p>Unipact 1.0 Central Access</p>
+            </div>
+            <form onsubmit="handleLogin(event)">
+                <div class="input-field">
+                    <label>ID</label>
+                    <input type="text" placeholder="e.g. 23456789" required>
+                </div>
+                <div class="input-field">
+                    <label>Password</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary-full">Login to Dashboard</button>
+            </form>
+            <a href="forgottenpassword.html" class="forgot-link">Forgotten Password?</a>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: MAIN CRM DASHBOARD -->
+    <div id="crmDashboard" class="crm-shell hidden">
+        <nav class="side-nav">
+            <div class="nav-brand">
+                <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="50" fill="#10B4CD"/>
+                    <path d="M30 35V55C30 66 39 75 50 75C61 75 70 66 70 55V35H60V55C60 60.5 55.5 65 50 65C44.5 65 40 60.5 40 55V35H30Z" fill="white"/>
+                </svg>
+                <span>Unipact 1.0</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-view="dashboard"><i class="fas fa-th-large"></i> Overview</a>
+                <a href="#" class="nav-link" data-view="students"><i class="fas fa-user-graduate"></i> Students</a>
+                <a href="#" class="nav-link" data-view="application"><i class="fas fa-file-edit"></i> New App</a>
+            </div>
+            <button onclick="handleLogout()" class="logout-btn"><i class="fas fa-power-off"></i> Logout</button>
+        </nav>
+
+        <main class="main-workspace">
+            <header class="top-header">
+                <div class="header-left">
+                    <span class="breadcrumb">Portal / Management</span>
+                    <h2>Dashboard Overview</h2>
+                </div>
+                <div class="header-right">
+                    <div class="notif-wrapper">
+                        <div class="notif-badge" id="notifTrigger">
+                            <i class="fas fa-bell"></i><span class="dot"></span>
+                        </div>
+                        <!-- CLICKABLE NOTIFICATION PANEL -->
+                        <div id="notifPanel" class="notif-panel hidden">
+                            <div class="panel-header">Notifications</div>
+                            <div class="panel-body">
+                                <div class="notif-item"><strong>Unconditional Offer:</strong> Joy Muhindi's application was updated.</div>
+                                <hr>
+                                <div class="notif-item"><strong>Incomplete:</strong> Micheal Olajiga missing O-Level results.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <div class="user-chip">
+                        <div class="initials">AD</div>
+                    </div> -->
+                </div>
+            </header>
+
+            <div class="content-scroll">
+                <!-- VIEW: DASHBOARD -->
+                <section id="view-dashboard" class="view">
+                    <div class="card-row">
+                        <div class="stat-card">
+                            <i class="fas fa-inbox"></i>
+                            <div class="stat-info">
+                                <label>Pending Applications</label>
+                                <strong>1,402</strong>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-check-double"></i>
+                            <div class="stat-info">
+                                <label>Unconditional Offers</label>
+                                <strong>384</strong>
+                            </div>
+                        </div>
+                        <div class="stat-card highlight">
+                            <i class="fas fa-star"></i>
+                            <div class="stat-info">
+                                <label>Priority Partners</label>
+                                <strong>12</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3>Recent Applicant Tracking</h3>
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" placeholder="Search by name or ID...">
+                            </div>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr><th>App ID</th><th>Student Name</th><th>University</th><th>Intake</th><th>Status</th><th>Action</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>#25083001</td><td><strong>Daniel Nwankwo</strong></td><td>Covenant University</td><td>Sept 2024</td><td><span class="status red">Incomplete</span></td><td><button class="icon-btn"><i class="fas fa-external-link-alt"></i></button></td></tr>
+                                <tr><td>#25082003</td><td><strong>Joy Muhindi</strong></td><td>University of Lagos</td><td>Jan 2025</td><td><span class="status yellow">Conditional</span></td><td><button class="icon-btn"><i class="fas fa-external-link-alt"></i></button></td></tr>
+                                <tr><td>#25084002</td><td><strong>Olayemi Harrison</strong></td><td>University of Benin</td><td>May 2022</td><td><span class="status yellow">Conditional</span></td><td><button class="icon-btn"><i class="fas fa-external-link-alt"></i></button></td></tr>
+                                <tr><td>#25086005</td><td><strong>Micheal Olajiga</strong></td><td>University of Babcock</td><td>Jun 2026</td><td><span class="status red">Incomplete</span></td><td><button class="icon-btn"><i class="fas fa-external-link-alt"></i></button></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- VIEW: APPLICATION FORM -->
+                <section id="view-application" class="view hidden">
+                    <div class="form-wizard shadow">
+                        <div class="wizard-sidebar">
+                            <ul>
+                                <li class="completed"><span>1</span> Personal Details</li>
+                                <li class="active"><span>2</span> Course Detail</li>
+                                <li><span>3</span> Qualifications</li>
+                                <li><span>4</span> Submit</li>
+                            </ul>
+                        </div>
+                        <div class="wizard-form">
+                            <h3>Course Admission Setup</h3>
+                            <hr>
+                            <div class="grid-form">
+                                <div class="field"><label>First Name</label><input type="text" placeholder="First name"></div>
+                                <div class="field"><label>Surname</label><input type="text" placeholder="Last Name"></div>
+                                <div class="field full">
+                                    <label>Universty Target</label>
+                                    <select>
+                                        <option>University of Babcock</option>
+                                        <option>Covenant University</option>
+                                        <option>University of Lagos</option>
+                                        <option>Mountain Top University</option>
+                                        <option>University of Benin</option>
+                                    </select>
+                                </div>
+                                <div class="field full">
+                                    <label>Selected Programme</label>
+                                    <select>
+                                        <option>BSc (Hons) Health and Social Care</option>
+                                        <option>MSc International Business Management</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button class="btn-primary" onclick="alert('Saving Progress...')">Next: Qualifications</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

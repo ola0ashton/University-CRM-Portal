@@ -1,0 +1,140 @@
+:root {
+    --bg: #9CB2B5;
+    --action: #10B4CD;
+    --sec: #0C90A4;
+    --accent: #086C7B;
+    --sidebar: #054C56;
+    --dark: #012B31;
+    --white: #FFFFFF;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+
+body { background: var(--bg); overflow: hidden; }
+
+.hidden { display: none !important; }
+
+/* AUTH SECTION */
+.auth-wrapper {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, var(--sidebar) 0%, var(--dark) 100%);
+}
+
+.login-container {
+    background: var(--white);
+    padding: 3rem;
+    width: 100%;
+    max-width: 450px;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+.login-header h1 { color: var(--sidebar); margin-top: 1rem; font-size: 1.5rem; }
+.login-header p { color: #666; margin-bottom: 2rem; font-size: 0.9rem; }
+
+.input-field { text-align: left; margin-bottom: 1.5rem; }
+.input-field label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 0.8rem; }
+.input-field input { width: 100%; padding: 12px; border: 2px solid #EEE; border-radius: 6px; }
+
+.btn-primary-full { 
+    width: 100%; background: var(--action); color: white; padding: 12px; 
+    border: none; border-radius: 6px; cursor: pointer; font-weight: bold; 
+}
+
+/* Ensure SVGs scale correctly */
+svg {
+    display: block;
+    margin: 0 auto;
+    transition: transform 0.3s ease;
+}
+
+.nav-brand svg {
+    margin: 0; /* Keep it left-aligned in sidebar */
+}
+
+/* Optional hover effect on logo */
+svg:hover {
+    transform: scale(1.05);
+}
+
+/* CRM LAYOUT */
+.crm-shell { display: flex; height: 100vh; width: 100vw; }
+
+.side-nav {
+    width: 260px; background: var(--sidebar); color: white;
+    display: flex; flex-direction: column; padding: 2rem 0;
+}
+
+.nav-brand { padding: 0 2rem 2rem; font-size: 1.4rem; font-weight: bold; display: flex; gap: 10px; align-items: center; }
+
+.nav-link { 
+    padding: 1.2rem 2rem; text-decoration: none; color: #D1DBDD; 
+    display: flex; align-items: center; gap: 15px; border-left: 5px solid transparent; transition: 0.2s;
+}
+
+.nav-link:hover, .nav-link.active { background: var(--accent); color: white; border-left-color: var(--action); }
+
+.logout-btn { 
+    margin-top: auto; margin-left: 2rem; background: none; border: 1px solid #718C91; 
+    color: white; padding: 10px; width: 100px; border-radius: 4px; cursor: pointer;
+}
+
+/* MAIN CONTENT */
+.main-workspace { flex: 1; display: flex; flex-direction: column; background: #F4F7F8; }
+
+.top-header { padding: 1.5rem 3rem; background: var(--white); display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #DDD; }
+.breadcrumb { font-size: 0.8rem; color: var(--accent); font-weight: bold; }
+
+.content-scroll { flex: 1; padding: 3rem; overflow-y: auto; }
+
+/* COMPONENTS: CARDS */
+.card-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 2rem; }
+.stat-card { background: var(--white); padding: 1.5rem; border-radius: 8px; display: flex; align-items: center; gap: 1rem; border-left: 5px solid var(--sidebar); box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+.stat-card.highlight { border-left-color: var(--action); }
+.stat-card i { font-size: 2rem; color: var(--action); }
+.stat-info label { display: block; font-size: 0.8rem; color: #888; }
+.stat-info strong { font-size: 1.8rem; color: var(--dark); }
+
+/* TABLES */
+.table-container { background: var(--white); padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+.table-header { display: flex; justify-content: space-between; margin-bottom: 2rem; }
+.search-box { position: relative; border-bottom: 2px solid #EEE; }
+.search-box i { position: absolute; left: 0; top: 50%; transform: translateY(-50%); color: #BBB; }
+.search-box input { border: none; padding: 10px 10px 10px 25px; outline: none; width: 250px; }
+
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; padding-bottom: 1rem; border-bottom: 2px solid #F0F0F0; color: #AAA; font-size: 0.8rem; text-transform: uppercase; }
+td { padding: 1.5rem 0; border-bottom: 1px solid #F9F9F9; font-size: 0.9rem; }
+.status { padding: 4px 10px; border-radius: 20px; font-weight: bold; font-size: 0.7rem; }
+.red { background: #FFEEEE; color: #C0392B; }
+.yellow { background: #FFF9E1; color: #856404; }
+
+/* FORMS / WIZARD */
+.form-wizard { display: flex; background: white; border-radius: 12px; overflow: hidden; min-height: 400px; }
+.wizard-sidebar { width: 240px; background: #FAFBFB; border-right: 1px solid #EEE; padding: 2rem; }
+.wizard-sidebar ul { list-style: none; }
+.wizard-sidebar li { margin-bottom: 1.5rem; color: #BBB; font-weight: bold; font-size: 0.8rem; display: flex; align-items: center; gap: 10px; }
+.wizard-sidebar li.active { color: var(--action); }
+.wizard-sidebar li.completed { color: var(--accent); }
+.wizard-sidebar li span { width: 25px; height: 25px; border: 2px solid #EEE; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; }
+.wizard-sidebar li.active span { border-color: var(--action); background: var(--action); color: white; }
+
+.wizard-form { flex: 1; padding: 3rem; }
+.grid-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+.field.full { grid-column: span 2; }
+.field label { display: block; font-weight: bold; font-size: 0.8rem; margin-bottom: 5px; color: var(--dark); }
+.field input, .field select { width: 100%; padding: 12px; border: 1.5px solid #EEE; border-radius: 4px; }
+
+.form-actions { margin-top: 3rem; border-top: 1px solid #EEE; padding-top: 1.5rem; display: flex; justify-content: flex-end; gap: 10px; }
+.btn-primary { background: var(--sidebar); color: white; border: none; padding: 12px 30px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+.btn-ghost { background: transparent; border: 1px solid #DDD; padding: 12px 30px; border-radius: 4px; color: #777; cursor: pointer; }
+
+@media (max-width: 1024px) {
+    .card-row { grid-template-columns: 1fr; }
+    .side-nav { width: 70px; }
+    .nav-link span, .nav-brand span { display: none; }
+}
